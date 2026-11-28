@@ -1,0 +1,74 @@
+{
+  "product": "autoskola-kviz",
+  "date": "2026-11-28",
+  "package": "Overnight package of 23-24 Nov, resumed 28 Nov after the usage limit",
+  "url": "https://autoskola.dravec.org",
+  "headline": "Test A has no exam results yet, so there is nothing to show whether readiness predicts the result. Traffic is the bottleneck: 5 visitors since 7 Nov. Separately, cloud sync had never worked: the store ignored the shared progress table's (user_id, app) key. Fixed in #38. No one was affected, because no visitor has ever signed in.",
+  "test_a_readout": {
+    "period": "2026-11-07 to 2026-11-28 13:46 UTC (last event)",
+    "source": "flywheel events table, read-only SELECTs only",
+    "results": 0,
+    "by_name": {
+      "exam_result_reported": 0,
+      "key_action exam_result_reported (before #34)": 0
+    },
+    "pass_rate_by_readiness_bucket": "None: no results in any bucket.",
+    "does_readiness_predict": "Cannot be measured. An AUC needs both passed and failed results, and the stop rule needs at least 30.",
+    "context": {
+      "visitors_since_2026-11-07": 5,
+      "weekly_visitors": {
+        "2026-10-26": 13,
+        "2026-11-02": 1,
+        "2026-11-09": 4,
+        "2026-11-16": 1,
+        "2026-11-23": 1
+      },
+      "conversions_since_2026-11-07": 5,
+      "exam_dates_set": "Not measured before #38; key_action exam_date_set is counted from 2026-11-28."
+    },
+    "outlook": "At about 1 to 4 visitors a week, test A will hit its stop rule on 2026-12-19 (fewer than 30 results). The limit is traffic, not the feature. Test B (distribution) is what has to move first."
+  },
+  "shipped": [
+    {
+      "title": "Cloud sync uses the shared progress table's key (user_id, app); test A funnel event; llms.txt current",
+      "pr": 38,
+      "url": "https://github.com/Chartres/autoskola-kviz/pull/38",
+      "merged": "2026-11-28",
+      "what": [
+        "Sync: the live progress table has primary key (user_id, app), with app NOT NULL. The store wrote without app and with onConflict user_id, so every cloud save failed: no autoskola-kviz row exists. It also fetched by user_id alone, so it could have returned another app's row. It now reads and writes only app 'autoskola-kviz'. No migration was needed. The events table shows no signed-in visitor or signup for this app, so no data was mixed and none needs repair.",
+        "Test A funnel: key_action {action:'exam_date_set'} fires when the date field is left with a changed date. It does not fire per typed digit or on clearing. Count distinct visitors. It undercounts on Android Chrome when the learner leaves the app before the field loses focus.",
+        "public/llms.txt now describes sets of 20, resuming a set, and expected points per okruh against 43 of 50 (no more 'mastery per okruh')."
+      ],
+      "review": "Independent subagent review: nothing blocking. Its two wording notes were fixed before merge.",
+      "live_checked": "2026-11-28 20:23Z deploy, read back from the live site. llms.txt served with the new wording. The live bundle (index-DR5zUzlZ.js) has onConflict `user_id,app` and the exam_date_set event. Not checked: an end-to-end cloud save, which needs a signed-in account. The fake table test reproduces the live schema."
+    }
+  ],
+  "decisions": [
+    {
+      "question": "Sync fix: client-side change or a migration?",
+      "options": [
+        "client writes and reads its own app row",
+        "migrate the table"
+      ],
+      "default_taken": "client writes and reads its own app row",
+      "why": "The live table already has the shared shape, and row-level security already limits each account to its own rows. No SQL writes, as the package required."
+    },
+    {
+      "question": "Which backlog items need no decision from Pavol?",
+      "options": [
+        "sync fix, funnel event, llms.txt accuracy",
+        "weight recent answers in Připravenost"
+      ],
+      "default_taken": "sync fix, funnel event, llms.txt accuracy",
+      "why": "Weighting recent answers would change the numbers a signature move shows, so it stays an idea for Pavol."
+    }
+  ],
+  "for_pavol": [
+    "Test A can't produce a reading at today's traffic. Either extend it past 19 Dec, or accept the stop and come back once distribution brings visitors.",
+    "The outreach drafts from 30 Oct and 7 Nov are still unsent. Sending them is the only lever on traffic that needs nobody's account but his."
+  ],
+  "next": [
+    "2026-12-19: apply both stop rules. Read exam_date_set (distinct visitors) next to the results.",
+    "Idea, not decided: weight recent answers more in Připravenost."
+  ]
+}
