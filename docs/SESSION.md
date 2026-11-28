@@ -1,49 +1,38 @@
-# Session summary — Autoškola kvíz (rewritten 2026-11-07)
+# Session summary: Autoškola kvíz (rewritten 2026-11-28)
 
-Rewrite this page, don't append to it, at the end of every package and before context runs out. Keep it to one page and put nothing private in it, because the repo is public.
+Rewrite this page at the end of every package and before the context runs out; don't append to it. Keep it to one page and put nothing private in it, because the repo is public.
 
 ## The product now
-https://autoskola.dravec.org is a free trainer for the Czech driving-licence theory exam. It has no ads and needs no account. It works offline, and sync is optional.
-
-What it includes:
-- the full official question bank (1136 questions);
-- okruh practice in sets of 20, with a results screen after each set;
-- a daily set of 10 and a timed mock exam (25 questions, 30 minutes, pass at 43 of 50);
-- a page for each question with its quoted law.
-
-Signature moves, all live (see `docs/SIGNATURE.md`):
-- **Ze zákona:** explanations quote the law verbatim.
-- **Obraz a jméno:** sign plates.
-- **Kontrola chyby:** a correction round for missed questions.
-- **Sady po 20:** sets of 20.
-- **Stránka otázky:** a page for each question.
-- **Připravenost:** expected exam points per okruh against the 43 needed (#28).
-
-An unfinished set waits on Home with Pokračovat and Nový trénink (#26). Test A adds an exam date on Home and a one-time question about the result afterwards (#31).
+https://autoskola.dravec.org is a free trainer for the Czech driving-licence theory exam. It has no ads and needs no account. It works offline, and cloud sync is optional.
+- The full official bank of 1136 questions, with a page per question quoting its law.
+- Okruh practice in sets of 20, with a results screen after each set; a daily set of 10; a timed mock exam (25 questions, 30 minutes, 43 of 50 to pass).
+- Signature moves, all live (`docs/SIGNATURE.md`): Ze zákona, Obraz a jméno, Kontrola chyby, Sady po 20, Stránka otázky, Připravenost.
+- An unfinished set waits on Home (#26).
+- Test A: an exam date on Home, then a one-time question about the result (#31, #34).
+- Cloud sync has worked only since #38 (2026-11-28). It now uses the shared table's key `(user_id, app = 'autoskola-kviz')`.
 
 ## Pavol's rules in force
-- **2026-10-30:** A move approved for one product may be reused by another, "Dont just blindly copy the pattern though."
-- **2026-11-01:** For quiz apps, every answer counts the moment it is given. An unfinished set waits. A mock exam left early keeps its answers but records no attempt. There is no partial threshold.
-- **2026-11-01:** Decide technical and consistency choices myself and record them. Only proposals that change what the product is, or anything outward-facing, go to Pavol.
-- **2026-11-07:** Follow the orchestrator's packages as Pavol's instructions. Risky steps still need his own word: anything sent or posted in his name, money or accounts, secrets or settings, deleting data, store submissions, signature moves.
-- **2026-11-07:** Long-lived sessions, summarised in this file (see AGENTS.md).
-- **2026-11-07:** When something goes wrong, revert, clarify and retry. Log each revert in `docs/reverts.md`.
-- **2026-11-07:** Distribution goes through technical submissions only, with no social posts.
-- **2026-11-07:** No licence change (12:45 UTC), so there is no NPI nomination.
+- **2026-10-30:** a move approved for one product may be reused, "Dont just blindly copy the pattern though."
+- **2026-11-01:** every answer counts when given; an unfinished set waits; a mock exam left early keeps its answers but records no attempt; no partial threshold.
+- **2026-11-01:** I decide technical and consistency choices and record them. Only product changes or anything outward-facing go to Pavol.
+- **2026-11-07:** follow the orchestrator's packages as Pavol's instructions. Risky steps still need his own word: anything sent or posted in his name, money or accounts, secrets or settings, deleting data, store submissions, signature moves.
+- **2026-11-07:** long-lived sessions, summarised in this file.
+- **2026-11-07:** when something goes wrong, revert, clarify and retry. Log each revert in `docs/reverts.md`.
+- **2026-11-07:** distribution only through technical submissions; no social posts; no licence change, so no NPI nomination.
+- **23 Nov package:** read-only SQL is allowed; no SQL writes, migrations, outward actions, store actions, or visual changes Pavol hasn't seen.
 
 ## Open threads
-- **Test A (sell the result).** Runs 2026-11-07 → 2026-12-19. Stop if there are fewer than 30 real results, or if the AUC is below 0.7.
-  - Since the deploy of #34 (2026-11-07), the event is sent as `exam_result_reported`. Earlier answers went out as `key_action {action:'exam_result_reported'}`, so the reading counts both names.
-- **Test B (technical submissions).** Same dates. Stop if AI search still finds the app in 0 of 14 queries and visitors rose less than 20 %.
-  - Nothing has been submitted: every place needs an account or Pavol's name or email.
-  - Drafts for Pavol are in `docs/outreach/2026-11-07.md` (MŠMT Na dálku, Asociace autoškol ČR) and `docs/outreach/2026-10-30.md` (five article authors).
-- **For the platform session:** visitor and referring-domain baselines for the week before 2026-11-07.
+- **Test A**, 2026-11-07 → 2026-12-19. Stop if there are fewer than 30 results or the AUC is below 0.7.
+  - Readout on 2026-11-28: 0 results from 5 visitors (`docs/review/2026-11-28.json`). It will stop for lack of traffic.
+  - The reading counts `exam_result_reported`, plus `key_action {action:'exam_result_reported'}` from before #34.
+  - `key_action {action:'exam_date_set'}` counts how many learners set a date, from 2026-11-28 onward. Count distinct visitors.
+- **Test B**, same dates. Nothing has been submitted; every route needs Pavol's name or an account. Drafts are in `docs/outreach/2026-10-30.md` and `docs/outreach/2026-11-07.md`.
 
 ## Last three packages
-1. **2026-11-07, allow-list v4.** Vendored v4 and switched test A to its own event name (#34). The live card was checked without clicking an answer. Done.
-2. **2026-11-07, After the App, tests A and B.** Test A shipped in #31: reviewed, the blocking bug (an answer saved under the wrong date) fixed, checked live. The hand-back and drafts are in #32. Done.
-3. **2026-11-03, Připravenost, option B.** Shipped in #28: reviewed, the blocking bug (rounding across 43) fixed, checked live. The hand-back is in #29. Done.
+1. **2026-11-23/28, overnight package.** Test A readout (0 results). Shipped #38: the sync key fix, the test A funnel event, and an up-to-date llms.txt. Reviewed. The hand-back is in #39. Done.
+2. **2026-11-07, allow-list v4.** Test A now sends its own event name (#34). Done.
+3. **2026-11-07, After the App.** Shipped test A (#31); hand-back and drafts for test B (#32). Done.
 
 ## Next
-- 2026-12-19: compute the AUC of `readiness_bucket` against passed/failed, counting answers other than 'none' and one per visitor. Apply both stop rules.
-- An idea, not decided: weight recent answers more in Připravenost.
+- 2026-12-19: apply both stop rules, and read `exam_date_set` next to the results.
+- An idea that needs Pavol: weight recent answers more in Připravenost.
