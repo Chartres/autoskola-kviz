@@ -8,12 +8,21 @@
     "period": "2026-11-07 to 2026-11-28 13:46 UTC (last event)",
     "source": "flywheel events table, read-only SELECTs only",
     "results": 0,
-    "by_name": { "exam_result_reported": 0, "key_action exam_result_reported (before #34)": 0 },
+    "by_name": {
+      "exam_result_reported": 0,
+      "key_action exam_result_reported (before #34)": 0
+    },
     "pass_rate_by_readiness_bucket": "None: no results in any bucket.",
     "does_readiness_predict": "Cannot be measured. An AUC needs both passed and failed results, and the stop rule needs at least 30.",
     "context": {
       "visitors_since_2026-11-07": 5,
-      "weekly_visitors": { "2026-10-26": 13, "2026-11-02": 1, "2026-11-09": 4, "2026-11-16": 1, "2026-11-23": 1 },
+      "weekly_visitors": {
+        "2026-10-26": 13,
+        "2026-11-02": 1,
+        "2026-11-09": 4,
+        "2026-11-16": 1,
+        "2026-11-23": 1
+      },
       "conversions_since_2026-11-07": 5,
       "exam_dates_set": "Not measured before #38; key_action exam_date_set is counted from 2026-11-28."
     },
@@ -31,19 +40,25 @@
         "public/llms.txt now describes sets of 20, resuming a set, and expected points per okruh against 43 of 50 (no more 'mastery per okruh')."
       ],
       "review": "Independent subagent review: nothing blocking. Its two wording notes were fixed before merge.",
-      "live_checked": "see live_check"
+      "live_checked": "2026-11-28 20:23Z deploy, read back from the live site. llms.txt served with the new wording. The live bundle (index-DR5zUzlZ.js) has onConflict `user_id,app` and the exam_date_set event. Not checked: an end-to-end cloud save, which needs a signed-in account. The fake table test reproduces the live schema."
     }
   ],
   "decisions": [
     {
       "question": "Sync fix: client-side change or a migration?",
-      "options": ["client writes and reads its own app row", "migrate the table"],
+      "options": [
+        "client writes and reads its own app row",
+        "migrate the table"
+      ],
       "default_taken": "client writes and reads its own app row",
       "why": "The live table already has the shared shape, and row-level security already limits each account to its own rows. No SQL writes, as the package required."
     },
     {
       "question": "Which backlog items need no decision from Pavol?",
-      "options": ["sync fix, funnel event, llms.txt accuracy", "weight recent answers in Připravenost"],
+      "options": [
+        "sync fix, funnel event, llms.txt accuracy",
+        "weight recent answers in Připravenost"
+      ],
       "default_taken": "sync fix, funnel event, llms.txt accuracy",
       "why": "Weighting recent answers would change the numbers a signature move shows, so it stays an idea for Pavol."
     }
