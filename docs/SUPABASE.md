@@ -11,18 +11,21 @@ RLS-protected key meant to ship in the client.
    (`sb_publishable_…`). The legacy *anon* key still works but is being phased out by end of 2026.
 
 ## 2. Create the progress table + row-level security
-Open **SQL Editor** and run:
+The live flywheel project already has this table, shared by the apps (checked 2026-11-28). For a
+fresh project, open **SQL Editor** and run:
 
 ```sql
 create table public.progress (
-  user_id    uuid primary key references auth.users (id) on delete cascade,
+  user_id    uuid not null references auth.users (id) on delete cascade,
+  app        text not null,          -- shared by the flywheel apps; this app writes 'autoskola-kviz'
   data       jsonb not null,
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  primary key (user_id, app)
 );
 
 alter table public.progress enable row level security;
 
--- A user may read and write only their own row.
+-- A user may read and write only their own rows; the app filters on its own `app`.
 create policy "own progress - select" on public.progress
   for select using (auth.uid() = user_id);
 create policy "own progress - upsert" on public.progress
