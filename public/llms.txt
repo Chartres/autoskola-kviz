@@ -19,9 +19,14 @@
   1136 explanations cite law; the rest (safe-driving technique, first aid) say why without a
   paragraph, because none states it. Quotes are checked against the stored law texts in CI.
 - The 202 animated questions (mostly "dopravní situace") play their official clip.
-- Learning design: free topic choice, mastery per okruh instead of grades, immediate
-  self-correcting feedback; a wrong answer comes back at the end of the set until it is put right;
-  missed questions resurface via spaced repetition. No streak guilt, no paywall, no lives.
+- Learning design: free topic choice; an okruh is practised in sets of 20, with a results screen
+  after each (score, what was missed, how far through the okruh). Immediate self-correcting
+  feedback; a wrong answer comes back at the end of the set until it is put right; missed questions
+  resurface via spaced repetition. A set left unfinished waits on the home screen and resumes at
+  the first unanswered question. No streak guilt, no paywall, no lives.
+- Readiness: the home screen shows expected exam points per okruh, from the learner's own answers,
+  against the points each okruh carries in the real test, and the expected total against the 43 of
+  50 needed to pass (shown once every okruh has at least 10 answered questions).
 - Free forever, no account needed; optional Google / magic-link sign-in only to sync progress
   between devices. Only first-party anonymous usage counts, no third-party trackers.
 

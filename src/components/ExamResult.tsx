@@ -12,6 +12,9 @@ import type { Readiness } from '@/domain/readiness'
 
 /** The exam date, kept on this device. Under the readiness line on Home. */
 export function ExamDateField({ plan, onChange }: { plan: ExamPlan; onChange: (p: ExamPlan) => void }) {
+  // Funnel for test A: how many learners set a date at all. Counted when the field is left, as
+  // typing a year fires a change per digit.
+  const atFocus = useRef<string | null>(null)
   return (
     <div className="mb-2 flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 text-sm text-sand-300">
       <label htmlFor="exam-date">Termín zkoušky</label>
@@ -20,6 +23,13 @@ export function ExamDateField({ plan, onChange }: { plan: ExamPlan; onChange: (p
         aria-describedby="exam-date-hint"
         type="date"
         value={plan.date ?? ''}
+        onFocus={() => {
+          atFocus.current = plan.date
+        }}
+        onBlur={() => {
+          if (plan.date && plan.date !== atFocus.current) track('key_action', { action: 'exam_date_set' })
+          atFocus.current = plan.date
+        }}
         onChange={(e) => {
           const next = setExamDate(plan, e.target.value)
           saveExamPlan(next)

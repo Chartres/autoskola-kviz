@@ -52,7 +52,11 @@ taxonomy (`page_view`, `signup_*`, `conversion`, `key_action`, `feedback_given`,
 typed to `ACCEPTED_EVENTS` in `src/analytics.ts`, a copy of the `events` insert policy: the database
 silently rejects any other name, so add a name to the policy before using it. Test A sends `exam_result_reported {result: passed|failed|not_yet, readiness_bucket: none|lt35|35_39|40_42|43_45|46_50}`
 (allow-list v4, live 2026-11-07). Answers from before that deploy went out as
-`key_action {action:'exam_result_reported', result, readiness_bucket}`; a reading of test A counts both. The aha moment (any
+`key_action {action:'exam_result_reported', result, readiness_bucket}`; a reading of test A counts both.
+Funnel for test A: setting an exam date sends `key_action {action:'exam_date_set'}` when the field
+is left with a changed date (from 2026-11-28); count distinct visitors, as a learner who changes
+the date sends it again. On Android Chrome the field may keep focus after the picker closes, so a
+learner who leaves the app first is not counted: an undercount. The aha moment (any
 finished practice set) fires `conversion`; set `activation_event: "conversion"` in the portfolio record and the
 conversion rate flows into the console with no extra wiring.
 

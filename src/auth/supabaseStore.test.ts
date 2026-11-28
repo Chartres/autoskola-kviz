@@ -17,14 +17,17 @@ function fakeSupabase(
     from: (table: string) => {
       if (table !== 'progress') throw new Error(`unexpected table: ${table}`)
       return {
-        select: () => ({
-          eq: () => ({
+        select: () => {
+          // .eq() can be chained (user_id, then app).
+          const q = {
+            eq: () => q,
             maybeSingle: async () => {
               if (opts.fetchError) throw opts.fetchError
               return { data: rows[0] ?? null, error: null }
             },
-          }),
-        }),
+          }
+          return q
+        },
         upsert: (_row: unknown, _opts: unknown) => ({
           then: (ok: () => void, err: (e: Error) => void) => {
             if (opts.saveError) err(opts.saveError)
@@ -110,7 +113,7 @@ describe('supabaseStore.fetch', () => {
 })
 
 describe('supabaseStore.save', () => {
-  it('upserts progress with onConflict: user_id', async () => {
+  it('upserts progress keyed by user_id and app, as the live table is (onConflict: user_id,app)', async () => {
     const upsertArgs: unknown[] = []
     const client = {
       from: (_table: string) => ({
@@ -124,9 +127,10 @@ describe('supabaseStore.save', () => {
     mockSupabaseHolder.client = client as unknown as ReturnType<typeof fakeSupabase>
     await supabaseStore.save('user-42', emptyProgress())
     expect(upsertArgs).toHaveLength(1)
-    const { row, opts } = upsertArgs[0] as { row: { user_id: string }; opts: unknown }
+    const { row, opts } = upsertArgs[0] as { row: { user_id: string; app: string }; opts: unknown }
     expect(row.user_id).toBe('user-42')
-    expect(opts).toEqual({ onConflict: 'user_id' })
+    expect(row.app).toBe('autoskola-kviz')
+    expect(opts).toEqual({ onConflict: 'user_id,app' })
   })
 
   it('is a no-op when supabase is not configured', async () => {

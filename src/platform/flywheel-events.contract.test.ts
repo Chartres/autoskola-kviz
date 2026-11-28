@@ -63,7 +63,8 @@ describe('signals contract', () => {
     expect((allow as { pending?: string[] }).pending ?? []).not.toContain('exam_result_reported')
     expect((ACCEPTED_EVENTS as readonly string[]).includes('exam_result_reported')).toBe(true)
     const src = Object.entries(sources).find(([f]) => f.endsWith('/components/ExamResult.tsx'))![1]
-    expect([...extractEventNames(src)]).toEqual(['exam_result_reported'])
+    expect([...extractEventNames(src)].sort()).toEqual(['exam_result_reported', 'key_action'])
+    expect(src).not.toMatch(/track\(\s*'key_action',\s*\{\s*action:\s*'exam_result_reported'/)
   })
 
   it('the extractor still sees calls (guards against a silent regex break)', () => {

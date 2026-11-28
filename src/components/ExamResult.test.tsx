@@ -123,4 +123,25 @@ describe('exam date and result question on Home', () => {
     const field = screen.getByLabelText('Termín zkoušky')
     expect(document.getElementById(field.getAttribute('aria-describedby')!)!.textContent).toBe('Zůstane jen v tomto zařízení.')
   })
+
+  it('setting a date sends one key_action exam_date_set when the field is left (funnel for test A)', () => {
+    home()
+    const field = screen.getByLabelText('Termín zkoušky')
+    const dateSet = () => track.mock.calls.filter(([, p]) => (p as { action?: string })?.action === 'exam_date_set')
+    fireEvent.focus(field)
+    // Typing the year fires change once per digit; only leaving the field counts.
+    for (const y of ['0002', '0020', '0202']) fireEvent.change(field, { target: { value: `${y}-12-01` } })
+    fireEvent.change(field, { target: { value: day(14) } })
+    expect(dateSet()).toEqual([])
+    fireEvent.blur(field)
+    expect(dateSet()).toEqual([['key_action', { action: 'exam_date_set' }]])
+    // Leaving again without a change, or after clearing it, sends nothing more.
+    fireEvent.focus(field)
+    fireEvent.blur(field)
+    fireEvent.focus(field)
+    fireEvent.change(field, { target: { value: '' } })
+    fireEvent.blur(field)
+    expect(dateSet()).toHaveLength(1)
+  })
 })
+
