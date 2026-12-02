@@ -11,3 +11,4 @@ test-results/
 .vite/
 data/cache/
 *.tsbuildinfo
+.wrangler/

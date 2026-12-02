@@ -1,7 +1,14 @@
 {
   "files": [],
+  // Not used by tsc -b (each referenced project sets its own). esbuild, which bundles the
+  // Cloudflare Pages Function in functions/, reads the nearest tsconfig.json and needs the
+  // @data alias to follow src/domain imports.
+  "compilerOptions": {
+    "paths": { "@data/*": ["./data/*"] }
+  },
   "references": [
     { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" }
+    { "path": "./tsconfig.node.json" },
+    { "path": "./tsconfig.mcp.json" }
   ]
 }
