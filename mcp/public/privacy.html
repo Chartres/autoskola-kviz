@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Autoškola kvíz MCP server</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --paper: #faf6ee; --ink: #2b2520; --muted: #6b5f52; --terra: #9a4a20; --rule: #e2d8c6; }
+    @media (prefers-color-scheme: dark) { :root { --paper: #1d1a16; --ink: #f1ebe0; --muted: #b3a795; --terra: #e0905f; --rule: #3a342c; } }
+    html { background: var(--paper); color: var(--ink); }
+    body { margin: 0 auto; max-width: 40rem; padding: 2rem 1rem 4rem; font: 17px/1.55 Georgia, 'Times New Roman', serif; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 2rem; }
+    a { color: var(--terra); } .muted { color: var(--muted); }
+    footer { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 1rem; color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <h1>Privacy policy</h1>
+  <p class="muted">Autoškola kvíz MCP server, https://autoskola-mcp.dravec.org · last updated 2 December 2026</p>
+
+  <p>This policy covers the MCP server at <code>https://autoskola-mcp.dravec.org/mcp</code>, used through ChatGPT or another MCP client. The web app at autoskola.dravec.org has its own notes on its pages.</p>
+
+  <h2>What the server receives</h2>
+  <p>Only the arguments of each tool call: a topic name, a number of questions, an optional random seed, a question number and an answer letter (a, b or c). It does not ask for your name, email, location, account or any other personal data, and it has no sign-in. It never sees your ChatGPT conversation, only the tool call.</p>
+
+  <h2>What it stores</h2>
+  <p>Nothing. The server is stateless: it reads the public question bank, answers, and forgets the call. It keeps no database, no user profiles, no progress, and sets no cookies. It runs no analytics and no tracking of its own.</p>
+
+  <h2>Who else handles the request</h2>
+  <ul>
+    <li><strong>Cloudflare</strong> hosts the server (Cloudflare Pages). Like any web host it processes the request, including your client's IP address and user agent, and may keep request logs for security and operations under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>. We do not export, combine or analyse those logs.</li>
+    <li><strong>OpenAI</strong> (or the provider of the MCP client you use) sends the tool call on your behalf. Your conversation is covered by that provider's own privacy policy.</li>
+  </ul>
+  <p>No data is sold or shared with anyone else.</p>
+
+  <h2>Retention</h2>
+  <p>The server keeps nothing. Cloudflare's request logs are kept for the periods Cloudflare sets for its platform.</p>
+
+  <h2>Your choices</h2>
+  <p>Since nothing about you is stored, there is nothing to view, export or delete. You can stop using the server at any time by disconnecting the app in your MCP client. Questions about this policy: <a href="https://github.com/Chartres/autoskola-kviz/issues">open an issue on GitHub</a>.</p>
+
+  <h2>Česky, stručně</h2>
+  <p>Server nevyžaduje účet, neukládá žádná osobní data, nepoužívá cookies ani sledování. Dostává jen parametry dotazu (okruh, počet otázek, číslo otázky, písmeno odpovědi). Požadavky zpracovává hostitel Cloudflare, který může vést provozní záznamy (IP adresa, prohlížeč).</p>
+
+  <footer><a href="/">Autoškola kvíz MCP server</a> · <a href="/terms">Terms</a> · <a href="https://autoskola.dravec.org/">autoskola.dravec.org</a></footer>
+</body>
+</html>

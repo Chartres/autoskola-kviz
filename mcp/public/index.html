@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autoškola kvíz MCP server</title>
+  <meta name="description" content="A read-only MCP server with the official question bank of the Czech driving-licence theory exam, for ChatGPT and other MCP clients.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --paper: #faf6ee; --ink: #2b2520; --muted: #6b5f52; --terra: #9a4a20; --rule: #e2d8c6; }
+    @media (prefers-color-scheme: dark) { :root { --paper: #1d1a16; --ink: #f1ebe0; --muted: #b3a795; --terra: #e0905f; --rule: #3a342c; } }
+    html { background: var(--paper); color: var(--ink); }
+    body { margin: 0 auto; max-width: 40rem; padding: 2rem 1rem 4rem; font: 17px/1.55 Georgia, 'Times New Roman', serif; }
+    h1 { font-size: 1.6rem; margin: 0 0 .5rem; } h2 { font-size: 1.1rem; margin-top: 2rem; }
+    a { color: var(--terra); } code { font: .9em ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+    .lead { color: var(--muted); } dt { font-family: ui-monospace, Menlo, Consolas, monospace; margin-top: .8rem; } dd { margin: .2rem 0 0; }
+    footer { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 1rem; color: var(--muted); font-size: .9rem; }
+    img { vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <h1><img src="/favicon.svg" width="32" height="32" alt=""> Autoškola kvíz MCP server</h1>
+  <p class="lead">Practise for the Czech driving-licence theory exam inside ChatGPT or any other MCP client, with the official question bank of the Czech Ministry of Transport (1136 questions, in Czech).</p>
+
+  <p>The server is the conversational side of <a href="https://autoskola.dravec.org/">autoskola.dravec.org</a>, the web trainer. Every answer it gives links to the question's own page there, which shows the official answer and quotes the provision of Czech law it rests on.</p>
+
+  <h2>Endpoint</h2>
+  <p><code>https://autoskola-mcp.dravec.org/mcp</code></p>
+  <p>MCP over Streamable HTTP (POST, JSON responses), stateless, no sign-in. All tools are read-only.</p>
+
+  <h2>Tools</h2>
+  <dl>
+    <dt>list_topics</dt><dd>The seven exam topics (okruhy) with question counts and the points each carries in the exam.</dd>
+    <dt>get_practice_questions</dt><dd>1 to 20 questions to answer, optionally from one topic, without the answers.</dd>
+    <dt>check_answer</dt><dd>Whether an answer is right, the correct option, why, and the quoted law.</dd>
+    <dt>get_question</dt><dd>One question by number, with its answer, explanation and law.</dd>
+    <dt>mock_exam</dt><dd>25 questions drawn as in the real exam (50 points, pass at 43, 30 minutes), without the answers.</dd>
+  </dl>
+
+  <h2>Česky</h2>
+  <p>Server pro ChatGPT a další klienty MCP: procvičování oficiálních testových otázek k teoretické zkoušce v autoškole. Každá odpověď odkazuje na stránku otázky na <a href="https://autoskola.dravec.org/">autoskola.dravec.org</a> se správnou odpovědí a citací zákona.</p>
+
+  <footer>
+    <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/Chartres/autoskola-kviz/issues">Support</a> · <a href="https://github.com/Chartres/autoskola-kviz/tree/main/mcp">Source</a>
+  </footer>
+</body>
+</html>

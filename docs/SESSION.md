@@ -26,6 +26,7 @@ https://autoskola.dravec.org is a free trainer for the Czech driving-licence the
   - Readout on 2026-11-28: 0 results from 5 visitors (`docs/review/2026-11-28.json`). It will stop for lack of traffic.
   - The reading counts `exam_result_reported`, plus `key_action {action:'exam_result_reported'}` from before #34.
   - `key_action {action:'exam_date_set'}` counts how many learners set a date, from 2026-11-28 onward. Count distinct visitors.
+- **ChatGPT app (MCP server)**, branch `feat/chatgpt-app-mcp` (2026-12-02): a read-only MCP server in `functions/` + `mcp/` for a separate Cloudflare Pages project `autoskola-mcp`. Not deployed or submitted; Pavol's steps are in `mcp/SUBMISSION.md`.
 - **Test B**, same dates. Nothing has been submitted; every route needs Pavol's name or an account. Drafts are in `docs/outreach/2026-10-30.md` and `docs/outreach/2026-11-07.md`.
 
 ## Last three packages

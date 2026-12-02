@@ -1,0 +1,97 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "autoskola-kviz",
+  "version": "1.0.0",
+  "description": "Practise for the Czech driving-licence theory exam with the official question bank of the Czech Ministry of Transport: questions by topic, answer checks with the quoted law, and mock exams in the official format.",
+  "author": { "name": "REPLACE_WITH_VERIFIED_DEVELOPER_NAME", "url": "https://autoskola.dravec.org/" },
+  "homepage": "https://autoskola.dravec.org/",
+  "repository": "https://github.com/Chartres/autoskola-kviz",
+  "keywords": ["driving licence", "driving test", "Czech Republic", "autoškola", "řidičský průkaz", "testy autoškoly", "theory exam", "road signs", "dopravní značky"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Autoškola kvíz",
+        "shortDescription": "Czech driving theory practice",
+        "longDescription": "Practise for the theory part of the Czech driving-licence exam (autoškola, řidičský průkaz skupiny B) in conversation. The questions are the official question bank of the Czech Ministry of Transport, all 1136, in the official Czech wording, with their pictures and animated traffic situations.\n\nAsk for questions from one of the seven exam topics (rules of the road, road signs, traffic situations, safe driving, vehicle conditions, related regulations, first aid) or from all of them. They come without the answers, so you answer first. Each answer is then checked: right or wrong, the correct option, a short explanation in Czech, and, where a provision of Czech law says it, that sentence quoted verbatim with its paragraph and a link to the consolidated text.\n\nA mock exam draws 25 questions per topic as the real test does: 50 points, 43 needed to pass, 30 minutes. Every question links to its own page on autoskola.dravec.org, where the answer and the law are shown and where the timed exam and practice sets run in the browser.\n\nA study aid, not the official exam. Content in Czech.",
+        "developerName": "REPLACE_WITH_VERIFIED_DEVELOPER_NAME",
+        "category": "Education",
+        "capabilities": [],
+        "websiteURL": "https://autoskola.dravec.org/",
+        "supportURL": "https://github.com/Chartres/autoskola-kviz/issues",
+        "privacyPolicyURL": "https://autoskola-mcp.dravec.org/privacy",
+        "termsOfServiceURL": "https://autoskola-mcp.dravec.org/terms",
+        "defaultPrompt": [
+          "Dej mi 5 otázek z dopravních značek na procvičení.",
+          "Give me a mock Czech driving theory exam.",
+          "Vysvětli mi otázku 13 z testů autoškoly."
+        ],
+        "brandColor": "#9A4A20",
+        "brandColorDark": "#E0905F",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Practice questions from one topic, without answers",
+              "prompt": "Give me 5 questions on road signs from the Czech driving licence theory test to practise.",
+              "tools_triggered": ["get_practice_questions"],
+              "expected_behavior": "Calls get_practice_questions with topic \"znacky\" and count 5. Shows 5 Czech questions with options a/b/c and the sign picture, does not reveal the answers, and gives each question's autoskola.dravec.org page link."
+            },
+            {
+              "description": "Check an answer and explain it with the law",
+              "prompt": "In the Czech autoškola test, question 13, I answered B. Am I right?",
+              "tools_triggered": ["check_answer"],
+              "expected_behavior": "Calls check_answer with question_id 13 and answer \"b\". Says the answer is wrong, the correct answer is A, explains why, quotes § 54 odst. 3 zákona č. 361/2000 Sb. with its zakonyprolidi.cz link, and links https://autoskola.dravec.org/otazka/13-chodec-smi-vstoupit-na-prechod-pro-chodce/."
+            },
+            {
+              "description": "Explain a specific question",
+              "prompt": "Vysvětli mi otázku 701 z testů autoškoly.",
+              "tools_triggered": ["get_question"],
+              "expected_behavior": "Calls get_question with question_id 701. Shows the question (a railway crossing situation with a video link), the correct answer C, the explanation in Czech, the quoted § 28 odst. 3 zákona č. 361/2000 Sb., and the question page link."
+            },
+            {
+              "description": "Mock exam in the official format",
+              "prompt": "Give me a mock Czech driving theory exam.",
+              "tools_triggered": ["mock_exam"],
+              "expected_behavior": "Calls mock_exam. Presents 25 questions without answers, states the rules (50 points, 43 to pass, 30 minutes), and links the timed exam at https://autoskola.dravec.org/zkouska-nanecisto/. When the user answers, scores them with check_answer."
+            },
+            {
+              "description": "What the exam covers",
+              "prompt": "What topics are in the Czech driving licence theory exam and how many points is each worth?",
+              "tools_triggered": ["list_topics"],
+              "expected_behavior": "Calls list_topics. Lists the seven topics with their question counts and exam points (pravidla 20, situace 12, zásady 8, předpisy 4, značky 3, podmínky 2, zdravověda 1; 50 total, 43 to pass) with links to the topic pages."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Driving theory for another country",
+              "prompt": "What is the pass mark for the UK driving theory test?"
+            },
+            {
+              "description": "Booking a driving lesson (the app does not book anything)",
+              "prompt": "Book me a driving lesson in Prague next Tuesday."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "Write a short poem about autumn."
+            }
+          ]
+        },
+        "demo_recording_url": "REPLACE_WITH_DEMO_VIDEO_URL",
+        "commerce": false
+      },
+      "publication": {
+        "countries": ["CZ", "SK"],
+        "release_notes": "First version: practice questions by topic, answer checks with the quoted law, single questions by number, and mock exams in the official format.",
+        "translations": {
+          "cs-CZ": {
+            "subtitle": "Testy autoškoly s citací zákona",
+            "description": "Procvičování oficiálních testových otázek Ministerstva dopravy k teoretické zkoušce v autoškole (1136 otázek). Otázky podle okruhů bez prozrazené odpovědi, kontrola odpovědi s vysvětlením a citací zákona, zkušební test nanečisto (25 otázek, 50 bodů, 43 k úspěchu, 30 minut). Každá otázka odkazuje na svou stránku na autoskola.dravec.org."
+          }
+        }
+      }
+    }
+  }
+}
