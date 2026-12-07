@@ -1,0 +1,2 @@
+# e2e screenshot fixture: fake session token (sub=test, sig=sig), not a credential
+scripts/visual.mjs:generic-api-key:13
