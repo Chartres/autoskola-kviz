@@ -1,5 +1,11 @@
 # Enabling profiles & cloud sync (Supabase)
 
+> **Schema history lives in the hub.** This app's tables are in the shared Supabase project
+> flywheel-core (`chgwirzbpspoaoposuwg`), whose only schema history is Chartres/flywheel
+> `supabase/migrations/` (the state on 2026-12-07 is `20261207200000_baseline.sql`). The SQL below
+> is history: do not run it. A schema change is a new file there, applied by the hub's
+> "Apply a database migration" workflow, which Pavol approves.
+
 The app is **fully usable without any of this** — progress is saved per-browser in
 localStorage. Follow these one-time steps (~10 min, all free-tier) to add Google + magic-link
 sign-in and sync progress across devices. Nothing here exposes a secret: the anon key is a public,
