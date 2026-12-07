@@ -18,8 +18,16 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  # typecheck, test, build and e2e: the shared flywheel gate (github.com/Chartres/flywheel-ci)
+  gate:
+    uses: Chartres/flywheel-ci/.github/workflows/web-gate.yml@main
+    secrets: inherit
+
+  # The Pages artifact, built on main only.
+  site:
+    needs: gate
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,8 +35,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
       - name: Build
         run: npm run build
         env:
@@ -36,14 +42,12 @@ jobs:
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
       # The dist uploaded below must carry the Supabase config, or the live app sends no events.
       - run: node scripts/check-analytics.mjs dist # flywheel:analytics-guard
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         with:
           path: dist
 
   deploy:
-    needs: test
+    needs: site
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     # One Pages deployment at a time; a queued one waits instead of cancelling.
