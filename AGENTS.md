@@ -30,6 +30,12 @@ write committed screenshots to `e2e/shots/` for visual review (Standard: persona
 - **Exam result (test A, from 2026-11-07)**: Home → "Termín zkoušky" date (kept on the device, `autoskola-kviz:exam-plan:v1`) → on a visit after that date, "Jak dopadla zkouška?" once → Složil(a) / Nesložil(a) / Ještě ne → "Díky za odpověď." (`e2e/exam-result.journey.spec.ts`).
 - **Jízdy**: Jízdy tab → log-lesson form (date + duration + skill chips) → submit → "Jízda zaznamenána" + checklist updates → navigate away + back → state persists. Cross-promo CTA on HomeScreen when theory mastery ≥ 70%.
 
+## Personas and the feature gate
+`docs/PERSONAS.md` holds the persona journeys (P1–P7) and where each runs; `e2e/personas.spec.ts`
+walks the ones no other spec covers and writes `e2e/shots/persona-*.png`. A feature is buildable
+only when it names the persona journey it serves and the step it improves. No match → a new
+persona with evidence, or the backlog with a `persona:?` tag.
+
 ## Explanations from the law (ad fontes)
 `data/explanations.json` explains every official question: `why` + `sources` quoting the law
 verbatim (`law`, `ref`, `anchor`, `quote`), optional `flag` (official answer older than current
