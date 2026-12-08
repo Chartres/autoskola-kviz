@@ -15,7 +15,8 @@ import { describe, expect, it } from 'vitest'
 import allow from './flywheel-events.json'
 import { ACCEPTED_EVENTS } from '@/analytics'
 
-const sources = import.meta.glob(['/src/**/*.{ts,tsx,js,jsx}', '!/src/**/*.test.*', '!/src/**/*.spec.*'], {
+// index.html too: an inline <script> there can call track() (metro's did).
+const sources = import.meta.glob(['/src/**/*.{ts,tsx,js,jsx}', '/index.html', '!/src/**/*.test.*', '!/src/**/*.spec.*'], {
   query: '?raw',
   import: 'default',
   eager: true,
@@ -46,6 +47,8 @@ describe('signals contract', () => {
   const allowed = new Set<string>((allow as { events: string[] }).events)
 
   it('every event name the app sends is on the shared allow-list', () => {
+    // A glob that matches nothing (app not under src/) would pass vacuously (logika's check).
+    expect(Object.keys(sources).some((f) => f.startsWith('/src/')), 'no source files matched').toBe(true)
     const rejected: string[] = []
     for (const [file, text] of Object.entries(sources)) {
       for (const n of extractEventNames(text)) if (!allowed.has(n)) rejected.push(`${n} (${file})`)
