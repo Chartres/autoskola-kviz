@@ -20,7 +20,7 @@ concurrency:
 jobs:
   # typecheck, test, build and e2e: the shared flywheel gate (github.com/Chartres/flywheel-ci)
   gate:
-    uses: Chartres/flywheel-ci/.github/workflows/web-gate.yml@v1
+    uses: letokruh/flywheel-ci/.github/workflows/web-gate.yml@v1
     secrets: inherit
 
   # The Pages artifact, built on main only.
