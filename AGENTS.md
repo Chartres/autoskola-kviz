@@ -46,10 +46,11 @@ verbatim in the cited paragraph or sign row. After a bank or law update: refresh
 `npm test`, re-explain the questions it names (written in a Claude Code session — no API calls).
 
 ## Release (the finish line — produces a storefront link)
-- **Web** → GitHub Pages at `autoskola.dravec.org`. The `deploy` job in `.github/workflows/ci.yml`
-  auto-deploys on every push to `main` (after the test/build gate). Build reads platform env
-  `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` from repo secrets; the app works fully
-  without them (local progress only).
+- **Web** → Cloudflare Pages project `autoskola` (`autoskola-ewc.pages.dev`) at `autoskola.dravec.org`,
+  connected by the hub's `connect-pages` workflow. Cloudflare builds and deploys every push to `main`
+  itself; every PR gets a preview URL (`<hash>.autoskola-ewc.pages.dev`, which the signals client does
+  not count). The build's platform env `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` lives on
+  the Cloudflare project; the app works fully without them (local progress only).
 Adoption is read from web KPIs — no extra telemetry needed.
 
 ## Analytics (Common Platform)
